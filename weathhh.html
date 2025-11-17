@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            width: 320px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #weather {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Weather App</h2>
+
+    <input type="text" id="apiKey" placeholder="Enter your OpenWeather API key"><br>
+    <input type="text" id="city" placeholder="Enter city name"><br>
+    <button onclick="getWeather()">Search</button>
+
+    <div id="weather"></div>
+</div>
+
+<script>
+    function getWeather() {
+        const city = document.getElementById("city").value.trim();
+        const apiKey = document.getElementById("apiKey").value.trim();
+
+        if (!apiKey) {
+            alert("Please enter your OpenWeather API key!");
+            return;
+        }
+
+        if (!city) {
+            alert("Please enter a city name");
+            return;
+        }
+
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.cod === 404) {
+                    document.getElementById("weather").innerHTML = "<p>City not found.</p>";
+                    return;
+                }
+
+                document.getElementById("weather").innerHTML = `
+                    <h3>${data.name}, ${data.sys.country}</h3>
+                    <p>Temperature: ${data.main.temp}°C</p>
+                    <p>Weather: ${data.weather[0].description}</p>
+                `;
+            })
+            .catch(err => {
+                document.getElementById("weather").innerHTML = "<p>Error fetching data.</p>";
+            });
+    }
+</script>
+
+</body>
+</html>
+
+

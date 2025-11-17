@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Blogging Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+            margin: auto;
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .blog {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .blog h3 { margin: 0; }
+    </style>
+</head>
+<body>
+
+    <h2 style="text-align:center;">Simple Blogging Page</h2>
+
+    <!-- Blog Input Box -->
+    <div class="box">
+        <input id="title" type="text" placeholder="Blog Title">
+        <textarea id="content" rows="5" placeholder="Blog Content"></textarea>
+        <button onclick="addBlog()">Add Blog</button>
+    </div>
+
+    <!-- Blogs Display -->
+    <div id="blogList"></div>
+
+    <script>
+        // Load blogs from localStorage when page opens
+        let blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+
+        function addBlog() {
+            let title = document.getElementById("title").value.trim();
+            let content = document.getElementById("content").value.trim();
+
+            if (title === "" || content === "") {
+                alert("Please fill both fields");
+                return;
+            }
+
+            // Create blog object
+            let blog = {
+                title: title,
+                content: content
+            };
+
+            // Add to array
+            blogs.push(blog);
+
+            // Save to localStorage
+            localStorage.setItem("blogs", JSON.stringify(blogs));
+
+            // Clear inputs
+            document.getElementById("title").value = "";
+            document.getElementById("content").value = "";
+
+            // Refresh display
+            displayBlogs();
+        }
+
+        function displayBlogs() {
+            let list = document.getElementById("blogList");
+            list.innerHTML = ""; // clear old output
+
+            blogs.forEach((b, index) => {
+                list.innerHTML += `
+                    <div class="blog">
+                        <h3>${b.title}</h3>
+                        <p>${b.content}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Display blogs on page load
+        displayBlogs();
+    </script>
+
+</body>
+</html>

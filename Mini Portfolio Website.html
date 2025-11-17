@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Portfolio</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: #f4f4f4;
+        }
+
+        /* Navbar */
+        nav {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffdd57;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Home */
+        #home {
+            background: #e3f2fd;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        #home p {
+            font-size: 20px;
+        }
+
+        /* About */
+        #about {
+            background: #fff;
+        }
+
+        /* Projects */
+        #projects {
+            background: #e3f2fd;
+        }
+
+        .project {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Contact */
+        #contact {
+            background: #fff;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div>My Portfolio</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+    <h1>Welcome to My Portfolio</h1>
+    <p>Hi! I'm a passionate developer creating awesome projects.</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am a student/developer with interests in web development, AI, and full-stack development. I love building projects that make an impact.</p>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+        <h3>Weather App</h3>
+        <p>A simple web app to check real-time weather of any city using OpenWeather API.</p>
+    </div>
+    <div class="project">
+        <h3>To-Do List</h3>
+        <p>A mini to-do list app with add, delete, mark complete features.</p>
+    </div>
+    <div class="project">
+        <h3>Quote Generator</h3>
+        <p>Generates random quotes from a public API with a new quote button.</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+    <div id="output"></div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 My Portfolio
+</footer>
+
+<script>
+    // Smooth section animations
+    const sections = document.querySelectorAll('section');
+
+    function checkVisible() {
+        sections.forEach(section => {
+            const top = section.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            if (top < windowHeight - 100) {
+                section.classList.add('visible');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', checkVisible);
+    window.addEventListener('load', checkVisible);
+
+    // Simple contact form JSON display
+    function submitForm(event) {
+        event.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        const formData = { name, email, message };
+        document.getElementById('output').textContent = JSON.stringify(formData, null, 4);
+
+        // Clear form
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+    }
+</script>
+
+</body>
+</html>

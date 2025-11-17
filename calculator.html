@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #000;
+        }
+
+        #screen {
+            width: 100%;
+            height: 50px;
+            margin-bottom: 10px;
+            font-size: 24px;
+            text-align: right;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            background: #eee;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            grid-gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #333;
+            color: #fff;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .operator {
+            background: #ff9500;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background: #ffa733;
+        }
+
+        .equal {
+            background: #0a84ff;
+            grid-column: span 2;
+        }
+
+        .equal:hover {
+            background: #2196f3;
+        }
+
+        .clear {
+            background: #ff3b30;
+        }
+
+        .clear:hover {
+            background: #ff6159;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="screen" disabled placeholder="0">
+
+    <div class="buttons">
+        <button class="clear" onclick="clearScreen()">C</button>
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+
+        <button onclick="appendOperator('+')" class="operator">+</button>
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+
+        <button onclick="appendOperator('-')" class="operator">-</button>
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+
+        <button onclick="appendOperator('×')" class="operator">×</button>
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendOperator('÷')" class="operator">÷</button>
+
+        <button onclick="calculate()" class="equal">=</button>
+    </div>
+</div>
+
+<script>
+    let screen = document.getElementById('screen');
+    let expression = '';
+
+    function appendNumber(number) {
+        expression += number;
+        screen.value = expression;
+    }
+
+    function appendOperator(operator) {
+        if (expression === '') return;
+        const lastChar = expression.slice(-1);
+        if ('+-×÷'.includes(lastChar)) {
+            expression = expression.slice(0, -1); // Replace last operator
+        }
+        expression += operator;
+        screen.value = expression;
+    }
+
+    function clearScreen() {
+        expression = '';
+        screen.value = '';
+    }
+
+    function calculate() {
+        if (expression === '') return;
+
+        // Replace × and ÷ with * and / for JS eval
+        let finalExpression = expression.replace(/×/g, '*').replace(/÷/g, '/');
+
+        try {
+            let result = eval(finalExpression);
+            screen.value = result;
+            expression = result.toString();
+        } catch (error) {
+            screen.value = 'Error';
+            expression = '';
+        }
+    }
+</script>
+
+</body>
+</html>

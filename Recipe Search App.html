@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Search App</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; text-align: center; padding: 20px; }
+        input { padding: 10px; width: 250px; font-size: 16px; }
+        button { padding: 10px 15px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; background: white; padding: 15px; border-radius: 8px; width: 350px; margin: auto; }
+        img { width: 100%; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <h2>Recipe Search App</h2>
+    <input id="dish" type="text" placeholder="Enter dish name" />
+    <button onclick="searchRecipe()">Search</button>
+
+    <div id="result"></div>
+
+    <script>
+        function searchRecipe() {
+            let dish = document.getElementById("dish").value.trim();
+            if (dish === "") {
+                alert("Please enter a dish name");
+                return;
+            }
+
+            let url = "https://www.themealdb.com/api/json/v1/1/search.php?s=" 
+                      + encodeURIComponent(dish);
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.meals) {
+                        document.getElementById("result").innerHTML = "<p>No recipe found!</p>";
+                        return;
+                    }
+
+                    let meal = data.meals[0];
+
+                    document.getElementById("result").innerHTML = `
+                        <h3>${meal.strMeal}</h3>
+                        <img src="${meal.strMealThumb}" />
+                        <p><strong>Category:</strong> ${meal.strCategory}</p>
+                        <p><strong>Area:</strong> ${meal.strArea}</p>
+                        <p><strong>Instructions:</strong> ${meal.strInstructions.substring(0, 300)}...</p>
+                    `;
+                })
+                .catch(() => {
+                    document.getElementById("result").innerHTML = "<p>Error fetching recipe</p>";
+                });
+        }
+    </script>
+
+</body>
+</html>
+
